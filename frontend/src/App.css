@@ -1,0 +1,235 @@
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 80px;
+}
+
+.hero-panel,
+.panel,
+.metric-card {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.18);
+}
+
+.hero-panel {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 28px;
+  margin-bottom: 24px;
+}
+
+.hero-copy {
+  max-width: 640px;
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.month-picker,
+.transaction-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted-strong);
+  font-size: 0.95rem;
+}
+
+.month-picker input,
+.transaction-form input,
+.transaction-form select,
+.transaction-form textarea {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font: inherit;
+}
+
+.metrics-grid,
+.content-grid,
+.two-columns {
+  display: grid;
+  gap: 20px;
+}
+
+.metrics-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+.metric-card {
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.metric-card span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.metric-card strong {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -0.04em;
+}
+
+.metric-card.accent {
+  background:
+    radial-gradient(circle at top left, rgba(249, 115, 22, 0.32), transparent 45%),
+    rgba(15, 23, 42, 0.78);
+}
+
+.content-grid {
+  grid-template-columns: 1.2fr 0.8fr;
+  margin-bottom: 24px;
+}
+
+.panel {
+  border-radius: 28px;
+  padding: 28px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: rgba(249, 115, 22, 0.18);
+}
+
+.status-pill.muted {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--muted);
+}
+
+.transaction-form,
+.breakdown-list,
+.transaction-list {
+  display: grid;
+  gap: 16px;
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.transaction-form button {
+  border: 0;
+  border-radius: 18px;
+  padding: 16px 20px;
+  font: inherit;
+  font-weight: 700;
+  background: linear-gradient(135deg, #f97316, #fb7185);
+  color: white;
+  cursor: pointer;
+}
+
+.transaction-form button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.form-message {
+  margin: 0;
+  color: #fdba74;
+}
+
+.breakdown-row {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.breakdown-row:last-child {
+  border-bottom: 0;
+}
+
+.breakdown-row div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fb7185, #f97316);
+}
+
+.transaction-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.transaction-row:last-child {
+  border-bottom: 0;
+}
+
+.transaction-row p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.amount {
+  font-size: 1.1rem;
+}
+
+.amount.income {
+  color: #34d399;
+}
+
+.amount.expense {
+  color: #fb7185;
+}
+
+@media (max-width: 960px) {
+  .hero-panel,
+  .panel-heading,
+  .transaction-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metrics-grid,
+  .content-grid,
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .shell {
+    width: min(100% - 24px, 1180px);
+    padding: 24px 0 48px;
+  }
+
+  .hero-panel,
+  .panel,
+  .metric-card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+}
