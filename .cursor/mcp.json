@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/jungwoo/git-code/account-book"
+      ]
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://jungwoo:jungwoo@localhost:5432/account_book"
+      ]
+    },
+    "browser-devtools": {
+      "command": "npx",
+      "args": ["-y", "browser-devtools-mcp"]
+    },
+    "test-runner": {
+      "command": "node",
+      "args": [
+        "/Users/jungwoo/git-code/account-book/backend/node_modules/@mseep/server-test-runner/build/index.js"
+      ]
+    },
+    "git": {
+      "command": "npx",
+      "args": ["-y", "git-mcp-server"],
+      "env": {
+        "GIT_DEFAULT_PATH": "/Users/jungwoo/git-code/account-book",
+        "GIT_LOG_LEVEL": "warn"
+      }
+    }
+  }
+}

@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 enum TransactionType {
@@ -21,6 +22,7 @@ model User {
   updatedAt    DateTime      @updatedAt
   categories   Category[]
   budgets      Budget[]
+  flows        FlowRule[]
   transactions Transaction[]
 }
 
@@ -49,6 +51,7 @@ model Transaction {
   occurredAt DateTime
   createdAt  DateTime        @default(now())
   updatedAt  DateTime        @updatedAt
+  deletedAt  DateTime?
   userId     Int
   categoryId Int
   user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -67,4 +70,17 @@ model Budget {
   category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
 
   @@unique([userId, month, categoryId])
+}
+
+model FlowRule {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  ast         Json
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma, TransactionType } from '@prisma/client';
 import { CategoriesService } from '../categories/categories.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -20,6 +24,7 @@ export class TransactionsService {
     return this.prisma.transaction.findMany({
       where: {
         userId: user.id,
+        deletedAt: null,
         type: query.type,
         occurredAt: {
           gte: startDate,
@@ -46,7 +51,9 @@ export class TransactionsService {
     }
 
     if (category.type !== dto.type) {
-      throw new BadRequestException('거래 유형과 카테고리 유형이 일치하지 않습니다.');
+      throw new BadRequestException(
+        '거래 유형과 카테고리 유형이 일치하지 않습니다.',
+      );
     }
 
     return this.prisma.transaction.create({
@@ -72,6 +79,7 @@ export class TransactionsService {
       this.prisma.transaction.findMany({
         where: {
           userId: user.id,
+          deletedAt: null,
           occurredAt: {
             gte: startDate,
             lt: endDate,
@@ -91,12 +99,15 @@ export class TransactionsService {
     const expense = this.sumByType(transactions, TransactionType.EXPENSE);
     const balance = income - expense;
 
-    const categoryTotals = transactions.reduce<Record<string, number>>((acc, transaction) => {
-      const key = transaction.category.name;
-      const value = Number(transaction.amount);
-      acc[key] = (acc[key] ?? 0) + value;
-      return acc;
-    }, {});
+    const categoryTotals = transactions.reduce<Record<string, number>>(
+      (acc, transaction) => {
+        const key = transaction.category.name;
+        const value = Number(transaction.amount);
+        acc[key] = (acc[key] ?? 0) + value;
+        return acc;
+      },
+      {},
+    );
 
     return {
       month,
@@ -114,6 +125,36 @@ export class TransactionsService {
       recentTransactions: transactions.slice(0, 8),
       categories,
     };
+  }
+
+  async remove(id: number) {
+    const user = await this.getDemoUser();
+    const transaction = await this.prisma.transaction.findFirst({
+      where: {
+        id,
+        userId: user.id,
+        deletedAt: null,
+      },
+      include: {
+        category: true,
+      },
+    });
+
+    if (!transaction) {
+      throw new NotFoundException('삭제할 거래를 찾을 수 없습니다.');
+    }
+
+    return this.prisma.transaction.update({
+      where: {
+        id: transaction.id,
+      },
+      data: {
+        deletedAt: new Date(),
+      },
+      include: {
+        category: true,
+      },
+    });
   }
 
   private sumByType(

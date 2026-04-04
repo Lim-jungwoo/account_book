@@ -96,10 +96,13 @@ npm run dev
 - 이미지: `postgres:16`
 - 컨테이너명: `account-book-postgres`
 - DB 이름: `account_book`
-- 사용자: `postgres`
-- 비밀번호: `postgres`
+- 관리(슈퍼유저): `postgres` / `postgres` (마이그레이션용 `DIRECT_URL`)
+- 애플리케이션: `jungwoo` / `jungwoo` (런타임·시드·Prisma Client용 `DATABASE_URL`, DELETE 권한 없음)
+- 초기화 SQL: [docker/postgres/init/01-create-app-user.sql](/Users/jungwoo/git-code/account-book/docker/postgres/init/01-create-app-user.sql) (`docker-entrypoint-initdb.d`에 마운트, **새 볼륨**일 때만 자동 실행)
 - 포트: `5432`
 - 볼륨: `postgres-data`
+
+이미 만들어 둔 DB 볼륨을 쓰는 경우에는 `jungwoo` 역할이 없을 수 있습니다. 그때는 Postgres에 `postgres`로 접속한 뒤 [backend/scripts/grant-jungwoo-privileges.sql](/Users/jungwoo/git-code/account-book/backend/scripts/grant-jungwoo-privileges.sql)을 실행하세요.
 
 ### 자주 쓰는 명령
 
@@ -234,7 +237,8 @@ Prisma는 아래 환경 변수를 사용합니다.
 기본값:
 
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/account_book?schema=public"
+DATABASE_URL="postgresql://jungwoo:jungwoo@localhost:5432/account_book?schema=public"
+DIRECT_URL="postgresql://postgres:postgres@localhost:5432/account_book?schema=public"
 PORT=3000
 FRONTEND_URL="http://localhost:5173"
 ```
