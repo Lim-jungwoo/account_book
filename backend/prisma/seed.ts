@@ -14,11 +14,36 @@ async function main() {
   });
 
   const categorySeeds = [
-    { name: '월급', color: '#166534', icon: 'wallet', type: TransactionType.INCOME },
-    { name: '프리랜서', color: '#0f766e', icon: 'briefcase', type: TransactionType.INCOME },
-    { name: '식비', color: '#dc2626', icon: 'utensils', type: TransactionType.EXPENSE },
-    { name: '교통', color: '#2563eb', icon: 'train', type: TransactionType.EXPENSE },
-    { name: '생활', color: '#7c3aed', icon: 'shopping-bag', type: TransactionType.EXPENSE },
+    {
+      name: '월급',
+      color: '#166534',
+      icon: 'wallet',
+      type: TransactionType.INCOME,
+    },
+    {
+      name: '프리랜서',
+      color: '#0f766e',
+      icon: 'briefcase',
+      type: TransactionType.INCOME,
+    },
+    {
+      name: '식비',
+      color: '#dc2626',
+      icon: 'utensils',
+      type: TransactionType.EXPENSE,
+    },
+    {
+      name: '교통',
+      color: '#2563eb',
+      icon: 'train',
+      type: TransactionType.EXPENSE,
+    },
+    {
+      name: '생활',
+      color: '#7c3aed',
+      icon: 'shopping-bag',
+      type: TransactionType.EXPENSE,
+    },
   ];
 
   for (const categorySeed of categorySeeds) {
@@ -85,6 +110,126 @@ async function main() {
       },
     });
   }
+
+  await prisma.flowRule.upsert({
+    where: { id: 1 },
+    update: {
+      name: '야간 팀장 알림 규칙',
+      description: '근무시간 외에는 기본적으로 알림을 끄고, 팀장은 예외로 다시 켭니다.',
+      ast: {
+        type: 'BlockStatement',
+        body: [
+          {
+            type: 'IfStatement',
+            test: {
+              type: 'BinaryExpression',
+              operator: '==',
+              left: { type: 'Identifier', name: 'id' },
+              right: { type: 'Literal', value: 'minju' },
+            },
+            consequent: {
+              type: 'AssignmentExpression',
+              left: { type: 'Identifier', name: 'alert' },
+              right: { type: 'Literal', value: 'Y' },
+            },
+          },
+          {
+            type: 'IfStatement',
+            test: {
+              type: 'BinaryExpression',
+              operator: '==',
+              left: { type: 'Identifier', name: 'time' },
+              right: { type: 'Literal', value: '근무시간외' },
+            },
+            consequent: {
+              type: 'BlockStatement',
+              body: [
+                {
+                  type: 'AssignmentExpression',
+                  left: { type: 'Identifier', name: 'alert' },
+                  right: { type: 'Literal', value: 'N' },
+                },
+                {
+                  type: 'IfStatement',
+                  test: {
+                    type: 'BinaryExpression',
+                    operator: '==',
+                    left: { type: 'Identifier', name: 'position' },
+                    right: { type: 'Literal', value: '팀장' },
+                  },
+                  consequent: {
+                    type: 'AssignmentExpression',
+                    left: { type: 'Identifier', name: 'alert' },
+                    right: { type: 'Literal', value: 'Y' },
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+      active: true,
+      userId: user.id,
+    },
+    create: {
+      name: '야간 팀장 알림 규칙',
+      description: '근무시간 외에는 기본적으로 알림을 끄고, 팀장은 예외로 다시 켭니다.',
+      ast: {
+        type: 'BlockStatement',
+        body: [
+          {
+            type: 'IfStatement',
+            test: {
+              type: 'BinaryExpression',
+              operator: '==',
+              left: { type: 'Identifier', name: 'id' },
+              right: { type: 'Literal', value: 'minju' },
+            },
+            consequent: {
+              type: 'AssignmentExpression',
+              left: { type: 'Identifier', name: 'alert' },
+              right: { type: 'Literal', value: 'Y' },
+            },
+          },
+          {
+            type: 'IfStatement',
+            test: {
+              type: 'BinaryExpression',
+              operator: '==',
+              left: { type: 'Identifier', name: 'time' },
+              right: { type: 'Literal', value: '근무시간외' },
+            },
+            consequent: {
+              type: 'BlockStatement',
+              body: [
+                {
+                  type: 'AssignmentExpression',
+                  left: { type: 'Identifier', name: 'alert' },
+                  right: { type: 'Literal', value: 'N' },
+                },
+                {
+                  type: 'IfStatement',
+                  test: {
+                    type: 'BinaryExpression',
+                    operator: '==',
+                    left: { type: 'Identifier', name: 'position' },
+                    right: { type: 'Literal', value: '팀장' },
+                  },
+                  consequent: {
+                    type: 'AssignmentExpression',
+                    left: { type: 'Identifier', name: 'alert' },
+                    right: { type: 'Literal', value: 'Y' },
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+      active: true,
+      userId: user.id,
+    },
+  });
 }
 
 main()
